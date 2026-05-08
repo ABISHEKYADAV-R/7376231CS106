@@ -1,4 +1,13 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from "react-router-dom";
+
+import {
+  Box,
+  CssBaseline
+} from "@mui/material";
 
 import Navbar from "./components/Navbar";
 
@@ -11,21 +20,33 @@ function App() {
 
     <BrowserRouter>
 
-      <Navbar />
+      <CssBaseline />
 
-      <Routes>
+      <Box
+        sx={{
+          minHeight: "100vh",
+          background:
+            "linear-gradient(135deg, #0f172a, #1e293b)"
+        }}
+      >
 
-        <Route
-          path="/"
-          element={<AllNotifications />}
-        />
+        <Navbar />
 
-        <Route
-          path="/priority"
-          element={<PriorityNotifications />}
-        />
+        <Routes>
 
-      </Routes>
+          <Route
+            path="/"
+            element={<AllNotifications />}
+          />
+
+          <Route
+            path="/priority"
+            element={<PriorityNotifications />}
+          />
+
+        </Routes>
+
+      </Box>
 
     </BrowserRouter>
 

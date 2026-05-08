@@ -1,25 +1,54 @@
-import { Container } from "@mui/material";
+import {
+  Container,
+  Grid,
+  Typography,
+  Box
+} from "@mui/material";
 
-import NotificationCard from "../components/NotificationCard";
+import NotificationCard
+from "../components/NotificationCard";
 
-import notifications from "../data/notifications";
+import notifications
+from "../data/notifications";
 
 function AllNotifications() {
 
   return (
 
-    <Container sx={{ marginTop: 4 }}>
+    <Container sx={{ py: 5 }}>
 
-      {
-        notifications.map((item) => (
+      <Typography
+        variant="h4"
+        fontWeight="bold"
+        color="white"
+        mb={4}
+      >
+        All Notifications
+      </Typography>
 
-          <NotificationCard
-            key={item.id}
-            item={item}
-          />
+      <Grid container spacing={3}>
 
-        ))
-      }
+        {
+          notifications.map((item) => (
+
+            <Grid
+              item
+              xs={12}
+              md={6}
+              lg={4}
+              key={item.id}
+            >
+
+              <NotificationCard
+                item={item}
+              />
+
+            </Grid>
+
+          ))
+        }
+
+      </Grid>
 
     </Container>
 

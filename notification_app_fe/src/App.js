@@ -61,7 +61,7 @@ function App() {
       },
     ];
 
-    // Sorting Based on Priority and Timestamp
+    
     data.sort((a, b) => {
       if (priorityMap[b.Type] !== priorityMap[a.Type]) {
         return priorityMap[b.Type] - priorityMap[a.Type];
@@ -69,8 +69,6 @@ function App() {
 
       return new Date(b.Timestamp) - new Date(a.Timestamp);
     });
-
-    // Top 10 Notifications
     const topNotifications = data.slice(0, 10);
 
     setNotifications(topNotifications);
@@ -79,7 +77,6 @@ function App() {
   useEffect(() => {
     fetchNotifications();
 
-    // Auto Refresh Every 30 Seconds
     const interval = setInterval(() => {
       fetchNotifications();
     }, 30000);
